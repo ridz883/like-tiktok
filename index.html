@@ -30,7 +30,6 @@
             overflow-x: hidden;
         }
 
-        /* Animated Background */
         .bg-animation {
             position: fixed;
             top: 0;
@@ -40,8 +39,7 @@
             z-index: -1;
             background: 
                 radial-gradient(circle at 20% 80%, rgba(255, 0, 80, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(0, 242, 234, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 40% 40%, rgba(255, 0, 80, 0.05) 0%, transparent 30%);
+                radial-gradient(circle at 80% 20%, rgba(0, 242, 234, 0.1) 0%, transparent 50%);
             animation: bgPulse 10s ease-in-out infinite;
         }
 
@@ -50,117 +48,10 @@
             50% { opacity: 0.8; }
         }
 
-        .floating-shapes {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        .shape {
-            position: absolute;
-            opacity: 0.1;
-            animation: float 20s infinite;
-        }
-
-        .shape:nth-child(1) {
-            left: 10%;
-            top: 20%;
-            width: 80px;
-            height: 80px;
-            background: var(--primary);
-            border-radius: 50%;
-            animation-delay: 0s;
-        }
-
-        .shape:nth-child(2) {
-            right: 15%;
-            top: 60%;
-            width: 120px;
-            height: 120px;
-            background: var(--secondary);
-            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
-            animation-delay: 5s;
-        }
-
-        .shape:nth-child(3) {
-            left: 70%;
-            top: 10%;
-            width: 60px;
-            height: 60px;
-            background: var(--primary);
-            transform: rotate(45deg);
-            animation-delay: 10s;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            33% { transform: translateY(-30px) rotate(120deg); }
-            66% { transform: translateY(30px) rotate(240deg); }
-        }
-
-        /* Header */
-        header {
-            padding: 20px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: relative;
-            z-index: 10;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 1.8rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #fff 0%, var(--secondary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .logo i {
-            font-size: 2.2rem;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .creator-badge {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 20px;
-            background: linear-gradient(135deg, rgba(255, 0, 80, 0.2), rgba(0, 242, 234, 0.2));
-            border: 1px solid var(--border);
-            border-radius: 50px;
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(10px);
-        }
-
-        .creator-badge i {
-            color: var(--secondary);
-        }
-
-        .creator-badge span {
-            background: linear-gradient(135deg, var(--secondary), #fff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 600;
-        }
-
-        /* Main Container */
         .container {
             max-width: 800px;
             margin: 0 auto;
             padding: 40px 20px;
-            position: relative;
-            z-index: 1;
         }
 
         .hero {
@@ -169,48 +60,31 @@
         }
 
         .hero h1 {
-            font-size: 3.5rem;
+            font-size: 3rem;
             font-weight: 800;
             margin-bottom: 15px;
             background: linear-gradient(135deg, #fff 0%, var(--secondary) 50%, var(--primary) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-clip: text;
-            line-height: 1.2;
         }
 
         .hero p {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             color: rgba(255, 255, 255, 0.6);
-            max-width: 600px;
-            margin: 0 auto;
         }
 
-        /* Main Card */
         .main-card {
             background: var(--card-bg);
             backdrop-filter: blur(20px);
             border: 1px solid var(--border);
             border-radius: 30px;
-            padding: 50px;
+            padding: 40px;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .main-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--secondary), var(--primary), transparent);
         }
 
         .input-group {
             position: relative;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
 
         .input-wrapper {
@@ -221,48 +95,44 @@
 
         .input-icon {
             position: absolute;
-            left: 25px;
+            left: 20px;
             color: var(--primary);
-            font-size: 1.3rem;
-            z-index: 2;
+            font-size: 1.2rem;
         }
 
         input[type="url"] {
             width: 100%;
-            padding: 20px 25px 20px 60px;
+            padding: 18px 20px 18px 55px;
             font-size: 1rem;
             font-family: 'Poppins', sans-serif;
             background: rgba(255, 255, 255, 0.05);
             border: 2px solid var(--border);
-            border-radius: 16px;
+            border-radius: 15px;
             color: #fff;
             outline: none;
             transition: all 0.3s ease;
+        }
+
+        input[type="url"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(255, 0, 80, 0.2);
         }
 
         input[type="url"]::placeholder {
             color: rgba(255, 255, 255, 0.3);
         }
 
-        input[type="url"]:focus {
-            border-color: var(--primary);
-            background: rgba(255, 255, 255, 0.08);
-            box-shadow: 0 0 30px rgba(255, 0, 80, 0.2);
-        }
-
         .submit-btn {
             width: 100%;
-            padding: 20px;
-            font-size: 1.2rem;
+            padding: 18px;
+            font-size: 1.1rem;
             font-weight: 700;
             font-family: 'Poppins', sans-serif;
             background: linear-gradient(135deg, var(--primary) 0%, #ff2d6f 100%);
             border: none;
-            border-radius: 16px;
+            border-radius: 15px;
             color: #fff;
             cursor: pointer;
-            position: relative;
-            overflow: hidden;
             transition: all 0.3s ease;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -270,26 +140,7 @@
 
         .submit-btn:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 20px 40px rgba(255, 0, 80, 0.4);
-        }
-
-        .submit-btn:active:not(:disabled) {
-            transform: translateY(0);
-        }
-
-        .submit-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            transition: left 0.5s;
-        }
-
-        .submit-btn:hover::before {
-            left: 100%;
+            box-shadow: 0 15px 30px rgba(255, 0, 80, 0.4);
         }
 
         .submit-btn:disabled {
@@ -297,37 +148,29 @@
             cursor: not-allowed;
         }
 
-        .submit-btn.loading {
-            pointer-events: none;
-        }
-
         .submit-btn.loading::after {
             content: '';
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            border: 3px solid transparent;
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid transparent;
             border-top-color: #fff;
             border-radius: 50%;
             animation: spin 1s linear infinite;
-            right: 30px;
-            top: 50%;
-            transform: translateY(-50%);
+            margin-left: 10px;
+            vertical-align: middle;
         }
 
         @keyframes spin {
-            to { transform: translateY(-50%) rotate(360deg); }
+            to { transform: rotate(360deg); }
         }
 
-        /* Result Card */
         .result-card {
-            margin-top: 30px;
-            padding: 30px;
-            background: rgba(0, 242, 234, 0.05);
-            border: 1px solid rgba(0, 242, 234, 0.2);
+            margin-top: 25px;
+            padding: 25px;
             border-radius: 20px;
             display: none;
-            animation: slideUp 0.5s ease;
+            animation: slideUp 0.4s ease;
         }
 
         .result-card.show {
@@ -336,45 +179,39 @@
 
         .result-card.success {
             background: rgba(0, 242, 234, 0.08);
-            border-color: rgba(0, 242, 234, 0.4);
+            border: 1px solid rgba(0, 242, 234, 0.3);
         }
 
         .result-card.error {
-            background: rgba(255, 0, 80, 0.05);
-            border-color: rgba(255, 0, 80, 0.3);
+            background: rgba(255, 0, 80, 0.08);
+            border: 1px solid rgba(255, 0, 80, 0.3);
         }
 
         .result-card.warning {
-            background: rgba(255, 193, 7, 0.05);
-            border-color: rgba(255, 193, 7, 0.3);
+            background: rgba(255, 193, 7, 0.08);
+            border: 1px solid rgba(255, 193, 7, 0.3);
         }
 
         @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .result-header {
             display: flex;
             align-items: center;
-            gap: 15px;
-            margin-bottom: 20px;
+            gap: 12px;
+            margin-bottom: 15px;
         }
 
         .result-icon {
-            width: 50px;
-            height: 50px;
+            width: 45px;
+            height: 45px;
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
+            font-size: 1.3rem;
         }
 
         .result-card.success .result-icon {
@@ -393,440 +230,135 @@
         }
 
         .result-title {
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             font-weight: 700;
         }
 
         .result-message {
-            color: rgba(255, 255, 255, 0.8);
+            color: rgba(255, 255, 255, 0.85);
             line-height: 1.6;
-            font-size: 1rem;
+            font-size: 0.95rem;
             margin-bottom: 15px;
         }
 
-        .success-details {
-            background: rgba(0, 242, 234, 0.1);
-            border-left: 4px solid var(--secondary);
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 15px;
-        }
-
-        .success-details h4 {
-            color: var(--secondary);
-            margin-bottom: 10px;
-            font-size: 0.95rem;
-        }
-
-        .success-details ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .success-details li {
-            padding: 5px 0;
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .success-details li::before {
-            content: '✓';
-            color: var(--secondary);
-            font-weight: bold;
-        }
-
-        .error-details {
+        .result-details {
             background: rgba(0, 0, 0, 0.3);
-            border-left: 4px solid var(--primary);
+            border-left: 3px solid;
             padding: 15px;
-            border-radius: 8px;
+            border-radius: 10px;
             margin-top: 15px;
         }
 
-        .error-details h4 {
-            color: var(--primary);
-            margin-bottom: 10px;
-            font-size: 0.95rem;
-        }
-
-        .error-details ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .error-details li {
-            padding: 5px 0;
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .error-details li::before {
-            content: '•';
-            color: var(--primary);
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-
-        .cooldown-timer {
-            background: linear-gradient(135deg, rgba(255, 0, 80, 0.2), rgba(0, 242, 234, 0.2));
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 20px;
-            margin-top: 15px;
-            text-align: center;
-        }
-
-        .cooldown-timer h4 {
-            color: var(--secondary);
-            margin-bottom: 10px;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .timer-display {
-            font-size: 2.5rem;
-            font-weight: 800;
-            font-family: 'Courier New', monospace;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin: 10px 0;
-        }
-
-        .timer-text {
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.85rem;
-        }
-
-        /* Stats Section */
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-top: 50px;
-        }
-
-        .stat-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 30px;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary);
-            box-shadow: 0 10px 30px rgba(255, 0, 80, 0.2);
-        }
-
-        .stat-icon {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .stat-number {
-            font-size: 2rem;
-            font-weight: 800;
-            margin-bottom: 5px;
-        }
-
-        .stat-label {
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 0.9rem;
-        }
-
-        /* Features */
-        .features {
-            margin-top: 60px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
-        }
-
-        .feature {
-            padding: 30px;
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            transition: all 0.3s ease;
-        }
-
-        .feature:hover {
-            background: rgba(255, 255, 255, 0.05);
-            transform: translateY(-5px);
-        }
-
-        .feature-icon {
-            width: 60px;
-            height: 60px;
-            border-radius: 15px;
-            background: linear-gradient(135deg, rgba(255, 0, 80, 0.2), rgba(0, 242, 234, 0.2));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-            color: var(--secondary);
-        }
-
-        .feature h3 {
-            font-size: 1.2rem;
-            margin-bottom: 10px;
-            color: #fff;
-        }
-
-        .feature p {
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            color: rgba(255, 255, 255, 0.3);
-            font-size: 0.9rem;
-            margin-top: 50px;
-            border-top: 1px solid var(--border);
-        }
-
-        footer .creator-highlight {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 15px;
-            padding: 12px 30px;
-            background: linear-gradient(135deg, rgba(255, 0, 80, 0.2), rgba(0, 242, 234, 0.2));
-            border-radius: 50px;
-            border: 1px solid var(--border);
-            font-size: 1rem;
-        }
-
-        footer .creator-highlight i {
-            color: var(--secondary);
-            font-size: 1.2rem;
-        }
-
-        footer .creator-highlight span {
-            background: linear-gradient(135deg, var(--secondary), #fff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 700;
-        }
-
-        footer a {
-            color: var(--secondary);
-            text-decoration: none;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .main-card {
-                padding: 30px 25px;
-            }
-
-            .stats {
-                grid-template-columns: 1fr;
-            }
-
-            .creator-badge {
-                display: none;
-            }
-
-            .mobile-creator {
-                display: flex !important;
-                justify-content: center;
-                margin-bottom: 30px;
-            }
-        }
-
-        @media (min-width: 769px) {
-            .mobile-creator {
-                display: none !important;
-            }
-        }
-
-        /* Toast Notification */
-        .toast {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            padding: 20px 30px;
-            background: var(--card-bg);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border);
-            border-radius: 15px;
-            color: #fff;
-            font-weight: 500;
-            transform: translateX(400px);
-            transition: transform 0.3s ease;
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            max-width: 400px;
-        }
-
-        .toast.show {
-            transform: translateX(0);
-        }
-
-        .toast.success {
+        .result-card.success .result-details {
             border-color: var(--secondary);
         }
 
-        .toast.error {
+        .result-card.error .result-details {
             border-color: var(--primary);
         }
 
-        .toast.warning {
-            border-color: #ffc107;
+        .result-details h4 {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
         }
 
-        .toast-icon {
-            font-size: 1.5rem;
-        }
-
-        .toast.success .toast-icon {
+        .result-card.success .result-details h4 {
             color: var(--secondary);
         }
 
-        .toast.error .toast-icon {
+        .result-card.error .result-details h4 {
             color: var(--primary);
         }
 
-        .toast.warning .toast-icon {
-            color: #ffc107;
+        .result-details ul {
+            list-style: none;
+            padding: 0;
         }
 
-        .toast-content {
-            flex: 1;
-        }
-
-        .toast-title {
-            font-weight: 700;
-            margin-bottom: 5px;
-        }
-
-        .toast-message {
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.8);
-        }
-
-        /* API Status Indicator */
-        .api-status {
-            display: inline-flex;
+        .result-details li {
+            padding: 4px 0;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+            display: flex;
             align-items: center;
             gap: 8px;
-            padding: 8px 16px;
-            background: rgba(0, 242, 234, 0.1);
-            border: 1px solid rgba(0, 242, 234, 0.3);
-            border-radius: 50px;
-            font-size: 0.85rem;
+        }
+
+        .result-details li::before {
+            content: '•';
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .result-card.success .result-details li::before {
             color: var(--secondary);
-            margin-top: 20px;
-            cursor: pointer;
-            transition: all 0.3s ease;
         }
 
-        .api-status:hover {
-            background: rgba(0, 242, 234, 0.2);
+        .result-card.error .result-details li::before {
+            color: var(--primary);
         }
 
-        .api-status::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: var(--secondary);
-            border-radius: 50%;
-            animation: pulse 2s infinite;
-        }
-
-        .api-status.offline::before {
-            background: var(--primary);
-            animation: none;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-
-        /* Debug Info */
-        .debug-info {
+        .api-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
             margin-top: 15px;
-            padding: 15px;
-            background: rgba(0, 0, 0, 0.5);
-            border-radius: 8px;
             font-family: 'Courier New', monospace;
-            font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.6);
-            border: 1px solid var(--border);
         }
 
-        .debug-info summary {
-            cursor: pointer;
+        .api-info.online {
             color: var(--secondary);
+        }
+
+        .api-info.offline {
+            color: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.85rem;
+            margin-top: 40px;
+        }
+
+        .creator-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, rgba(255, 0, 80, 0.2), rgba(0, 242, 234, 0.2));
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .creator-badge span {
+            background: linear-gradient(135deg, var(--secondary), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             font-weight: 600;
         }
 
-        .debug-content {
-            margin-top: 10px;
-            white-space: pre-wrap;
-            word-break: break-all;
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .main-card { padding: 25px; }
         }
     </style>
 </head>
 <body>
     <div class="bg-animation"></div>
-    <div class="floating-shapes">
-        <div class="shape"></div>
-        <div class="shape"></div>
-        <div class="shape"></div>
-    </div>
-
-    <header>
-        <div class="logo">
-            <i class="fab fa-tiktok"></i>
-            <span>TikBoost</span>
-        </div>
-        <div class="creator-badge">
-            <i class="fas fa-code"></i>
-            <span>Created by Ridzz</span>
-        </div>
-    </header>
-
+    
     <div class="container">
-        <!-- Mobile Creator Badge -->
-        <div class="mobile-creator creator-badge">
-            <i class="fas fa-code"></i>
-            <span>Created by Ridzz</span>
-        </div>
-
         <div class="hero">
-            <h1>Tingkatkan Like TikTok Anda</h1>
-            <p>Masukkan URL video TikTok Anda dan dapatkan like secara instan dengan sistem kami yang cepat dan aman.</p>
-            <div class="api-status" id="apiStatus" onclick="checkApiStatus()">
-                <i class="fas fa-server"></i> <span id="apiStatusText">Checking API...</span>
-            </div>
+            <h1>TikTok Like Booster</h1>
+            <p>Tambah like TikTok Anda secara instan</p>
         </div>
 
         <div class="main-card">
@@ -836,6 +368,7 @@
                     <input type="url" id="tiktokUrl" placeholder="Tempel URL video TikTok di sini..." required>
                 </div>
             </div>
+            
             <button class="submit-btn" id="submitBtn" onclick="submitLike()">
                 <i class="fas fa-heart"></i> Tambah Like Sekarang
             </button>
@@ -845,132 +378,267 @@
                     <div class="result-icon">
                         <i class="fas fa-check-circle"></i>
                     </div>
-                    <div>
-                        <div class="result-title" id="resultTitle">Berhasil!</div>
-                    </div>
+                    <div class="result-title" id="resultTitle">Status</div>
                 </div>
-                <div class="result-message" id="resultMessage">
-                    Like berhasil ditambahkan ke video Anda.
+                <div class="result-message" id="resultMessage">Message</div>
+                <div class="result-details" id="resultDetails">
+                    <h4>Detail:</h4>
+                    <ul id="detailsList"></ul>
                 </div>
-                <div id="successDetails" class="success-details" style="display: none;">
-                    <h4><i class="fas fa-check-double"></i> Detail Sukses:</h4>
-                    <ul id="successList"></ul>
+                <div class="api-info" id="apiInfo">
+                    <i class="fas fa-server"></i> <span id="apiStatusText">Checking...</span>
                 </div>
-                <div id="errorDetails" class="error-details" style="display: none;">
-                    <h4><i class="fas fa-exclamation-triangle"></i> Detail Error:</h4>
-                    <ul id="errorList"></ul>
-                </div>
-                <div id="cooldownTimer" class="cooldown-timer" style="display: none;">
-                    <h4><i class="fas fa-clock"></i> Mohon Tunggu</h4>
-                    <div class="timer-display" id="timerDisplay">00:00</div>
-                    <div class="timer-text">Silakan coba lagi setelah waktu cooldown selesai</div>
-                </div>
-                <details class="debug-info" id="debugInfo" style="display: none;">
-                    <summary>Debug Information</summary>
-                    <div class="debug-content" id="debugContent"></div>
-                </details>
             </div>
         </div>
 
-        <div class="stats">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="fas fa-bolt"></i></div>
-                <div class="stat-number" id="statSpeed">0.5s</div>
-                <div class="stat-label">Proses Cepat</div>
+        <footer>
+            <p>© 2024 TikBoost - Created by <span style="color: var(--secondary);">Ridzz</span></p>
+            <div class="creator-badge">
+                <i class="fas fa-code"></i>
+                <span>Developed by Ridzz</span>
             </div>
-            <div class="stat-card">
-                <div class="stat-icon"><i class="fas fa-shield-alt"></i></div>
-                <div class="stat-number">100%</div>
-                <div class="stat-label">Aman & Terpercaya</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon"><i class="fas fa-users"></i></div>
-                <div class="stat-number" id="statUsers">10K+</div>
-                <div class="stat-label">Pengguna Aktif</div>
-            </div>
-        </div>
-
-        <div class="features">
-            <div class="feature">
-                <div class="feature-icon">
-                    <i class="fas fa-rocket"></i>
-                </div>
-                <h3>Proses Instan</h3>
-                <p>Like ditambahkan dalam hitungan detik setelah Anda mengirimkan URL video.</p>
-            </div>
-            <div class="feature">
-                <div class="feature-icon">
-                    <i class="fas fa-lock"></i>
-                </div>
-                <h3>Keamanan Terjamin</h3>
-                <p>Tidak perlu login atau password. Cukup masukkan URL video Anda.</p>
-            </div>
-            <div class="feature">
-                <div class="feature-icon">
-                    <i class="fas fa-infinity"></i>
-                </div>
-                <h3>Tanpa Batas</h3>
-                <p>Gunakan layanan ini kapan saja tanpa batasan penggunaan harian.</p>
-            </div>
-        </div>
-    </div>
-
-    <footer>
-        <p>© 2024 TikBoost. Dibuat dengan <i class="fas fa-heart" style="color: var(--primary);"></i> untuk komunitas TikTok.</p>
-        <div class="creator-highlight">
-            <i class="fas fa-code"></i>
-            <span>Developed by Ridzz</span>
-        </div>
-    </footer>
-
-    <div id="toast" class="toast">
-        <i class="fas fa-info-circle toast-icon"></i>
-        <div class="toast-content">
-            <div class="toast-title" id="toastTitle">Info</div>
-            <div class="toast-message" id="toastMessage">Message</div>
-        </div>
+        </footer>
     </div>
 
     <script>
-        let cooldownInterval = null;
-        let isCooldown = false;
-        let lastResponseData = null;
+        // Fungsi untuk cek apakah response benar-benar sukses
+        function isRealSuccess(data, response) {
+            // Cek HTTP status
+            if (!response.ok) {
+                return { success: false, reason: `HTTP Error ${response.status}: ${response.statusText}` };
+            }
 
-        // Animate stats on load
-        window.addEventListener('load', () => {
-            animateValue('statSpeed', 0, 0.5, 1000, 's');
-            animateValue('statUsers', 0, 10, 1500, 'K+');
-            checkApiStatus();
-        });
+            // Cek null/undefined
+            if (!data) {
+                return { success: false, reason: 'Response kosong dari server' };
+            }
 
-        function animateValue(id, start, end, duration, suffix = '') {
-            const obj = document.getElementById(id);
-            const range = end - start;
-            const minTimer = 50;
-            let stepTime = Math.abs(Math.floor(duration / range));
-            stepTime = Math.max(stepTime, minTimer);
+            // Cek struktur data
+            // Format API Danzy: { creator: "Danzz", status: true, result: { success: "Success" } }
             
-            let startTime = new Date().getTime();
-            let endTime = startTime + duration;
-            let timer;
-            
-            function run() {
-                let now = new Date().getTime();
-                let remaining = Math.max((endTime - now) / duration, 0);
-                let value = Math.round(end - (remaining * range));
-                obj.innerHTML = value + suffix;
-                if (value == end) {
-                    clearInterval(timer);
+            // Cek jika ada error message
+            if (data.error || data.message?.toLowerCase().includes('error')) {
+                return { success: false, reason: data.error || data.message };
+            }
+
+            // Cek status field
+            if (data.status === false || data.status === 'error' || data.status === 'failed') {
+                return { success: false, reason: data.message || 'Status error dari server' };
+            }
+
+            // Cek result.success
+            if (data.result) {
+                if (data.result.success !== true && data.result.success !== "Success") {
+                    return { success: false, reason: data.result.message || 'Proses gagal di server' };
                 }
             }
-            
-            timer = setInterval(run, stepTime);
-            run();
+
+            // Cek creator (indikasi response valid dari Danzy)
+            if (!data.creator && !data.data?.creator) {
+                // Bisa jadi error page atau response tidak valid
+                return { success: false, reason: 'Response tidak valid (tidak ada creator field)' };
+            }
+
+            // Jika sampai sini, dianggap sukses
+            return { 
+                success: true, 
+                creator: data.creator || data.data?.creator || 'Unknown',
+                status: data.status || data.data?.status || 'OK',
+                message: data.message || data.result?.message || 'Like berhasil ditambahkan'
+            };
         }
 
-        async function checkApiStatus() {
-            const statusEl = document.getElementById('apiStatus');
-            const statusText = document.getElementById('apiStatusText');
+        async function submitLike() {
+            const urlInput = document.getElementById('tiktokUrl');
+            const btn = document.getElementById('submitBtn');
+            const resultCard = document.getElementById('resultCard');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultMessage = document.getElementById('resultMessage');
+            const detailsList = document.getElementById('detailsList');
+            const apiInfo = document.getElementById('apiInfo');
+            const apiStatusText = document.getElementById('apiStatusText');
+
+            const url = urlInput.value.trim();
+
+            // Validasi input
+            if (!url) {
+                showResult('error', 'URL Kosong', 'Mohon masukkan URL TikTok terlebih dahulu.', [
+                    'Pastikan Anda menyalin URL dari aplikasi TikTok',
+                    'URL harus dimulai dengan https://vt.tiktok.com/ atau https://www.tiktok.com/'
+                ]);
+                return;
+            }
+
+            if (!url.includes('tiktok.com') && !url.includes('vt.tiktok.com')) {
+                showResult('error', 'URL Tidak Valid', 'URL yang Anda masukkan bukan dari TikTok.', [
+                    'Contoh URL yang valid: https://vt.tiktok.com/ZSmxxxxx/',
+                    'Atau: https://www.tiktok.com/@username/video/1234567890'
+                ]);
+                return;
+            }
+
+            // Reset tampilan
+            resultCard.classList.remove('show', 'success', 'error', 'warning');
+            detailsList.innerHTML = '';
+            
+            // Loading state
+            btn.disabled = true;
+            btn.classList.add('loading');
+            btn.innerHTML = 'Memproses...';
+
+            const startTime = Date.now();
+
+            try {
+                const apiUrl = `https://api.danzy.web.id/api/tools/ttlike?url=${encodeURIComponent(url)}`;
+                
+                // Fetch dengan timeout
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 detik timeout
+                
+                const response = await fetch(apiUrl, {
+                    signal: controller.signal,
+                    headers: {
+                        'Accept': 'application/json',
+                    }
+                });
+                
+                clearTimeout(timeoutId);
+
+                const responseTime = ((Date.now() - startTime) / 1000).toFixed(2);
+                
+                // Parse JSON
+                let data;
+                const responseText = await response.text();
+                
+                try {
+                    data = JSON.parse(responseText);
+                } catch (parseError) {
+                    // Bukan JSON valid
+                    throw new Error('Server mengembalikan response yang tidak valid (bukan JSON)');
+                }
+
+                // PERIKSA RESPONSE DENGAN KETAT
+                const checkResult = isRealSuccess(data, response);
+
+                if (!checkResult.success) {
+                    // ==================== ERROR ====================
+                    throw new Error(checkResult.reason);
+                }
+
+                // ==================== SUKSES BENERAN ====================
+                showResult('success', 'Berhasil! 🎉', checkResult.message, [
+                    `Creator: ${checkResult.creator}`,
+                    `Status: ${checkResult.status}`,
+                    `Response Time: ${responseTime} detik`,
+                    `Video: ${url.substring(0, 40)}...`
+                ]);
+
+                apiInfo.className = 'api-info online';
+                apiStatusText.textContent = `API Online | Response: ${responseTime}s`;
+                
+                // Clear input setelah sukses
+                urlInput.value = '';
+
+            } catch (error) {
+                // ==================== ERROR HANDLING ====================
+                const errorMsg = error.message || 'Terjadi kesalahan tidak diketahui';
+                
+                let errorType = 'error';
+                let title = 'Gagal ❌';
+                let suggestions = [];
+
+                // Kategorikan error
+                if (errorMsg.includes('timeout') || errorMsg.includes('abort')) {
+                    errorType = 'warning';
+                    title = 'Timeout ⏱️';
+                    suggestions = [
+                        'Server terlalu lama merespons',
+                        'Coba lagi dalam beberapa saat',
+                        'Jika terus terjadi, mungkin server sedang sibuk'
+                    ];
+                } else if (errorMsg.includes('fetch') || errorMsg.includes('network')) {
+                    errorType = 'error';
+                    title = 'Koneksi Error 📡';
+                    suggestions = [
+                        'Periksa koneksi internet Anda',
+                        'Coba refresh halaman (F5)',
+                        'Pastikan tidak ada VPN/proxy yang aktif'
+                    ];
+                } else if (errorMsg.includes('cooldown') || errorMsg.includes('limit') || errorMsg.includes('tunggu')) {
+                    errorType = 'warning';
+                    title = 'Rate Limit ⏳';
+                    suggestions = [
+                        'Anda terlalu sering menggunakan layanan ini',
+                        'Tunggu 5-15 menit sebelum mencoba lagi',
+                        'Cooldown diperlukan untuk menjaga stabilitas server'
+                    ];
+                } else if (errorMsg.includes('URL') || errorMsg.includes('link') || errorMsg.includes('valid')) {
+                    errorType = 'error';
+                    title = 'URL Error 🔗';
+                    suggestions = [
+                        'Pastikan URL TikTok benar',
+                        'Video tidak boleh di-private',
+                        'Coba buka URL di browser untuk memastikan valid'
+                    ];
+                } else {
+                    // Error umum
+                    suggestions = [
+                        `Error: ${errorMsg}`,
+                        'Coba lagi dalam beberapa menit',
+                        'Jika error berlanjut, hubungi Ridzz'
+                    ];
+                }
+
+                showResult(errorType, title, errorMsg, suggestions);
+
+                apiInfo.className = 'api-info offline';
+                apiStatusText.textContent = 'API Error | Coba lagi nanti';
+
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('loading');
+                btn.innerHTML = '<i class="fas fa-heart"></i> Tambah Like Sekarang';
+            }
+        }
+
+        function showResult(type, title, message, details) {
+            const resultCard = document.getElementById('resultCard');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultMessage = document.getElementById('resultMessage');
+            const detailsList = document.getElementById('detailsList');
+
+            // Reset class
+            resultCard.classList.remove('success', 'error', 'warning');
+            resultCard.classList.add('show', type);
+
+            // Update icon
+            const icon = resultCard.querySelector('.result-icon i');
+            if (type === 'success') {
+                icon.className = 'fas fa-check-circle';
+            } else if (type === 'error') {
+                icon.className = 'fas fa-times-circle';
+            } else {
+                icon.className = 'fas fa-exclamation-triangle';
+            }
+
+            resultTitle.textContent = title;
+            resultMessage.textContent = message;
+
+            // Update details
+            detailsList.innerHTML = details.map(d => `<li>${d}</li>`).join('');
+        }
+
+        // Enter key support
+        document.getElementById('tiktokUrl').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                submitLike();
+            }
+        });
+
+        // Check API status on load
+        window.addEventListener('load', async () => {
+            const apiInfo = document.getElementById('apiInfo');
+            const apiStatusText = document.getElementById('apiStatusText');
             
             try {
                 const controller = new AbortController();
@@ -982,421 +650,16 @@
                 clearTimeout(timeoutId);
                 
                 if (response.ok) {
-                    statusEl.classList.remove('offline');
-                    statusText.textContent = 'API Online';
+                    apiInfo.className = 'api-info online';
+                    apiStatusText.textContent = 'API Online';
                 } else {
                     throw new Error('API Error');
                 }
             } catch (e) {
-                statusEl.classList.add('offline');
-                statusText.textContent = 'API Offline';
-            }
-        }
-
-        function startCooldown(seconds) {
-            isCooldown = true;
-            const btn = document.getElementById('submitBtn');
-            const timerDisplay = document.getElementById('timerDisplay');
-            const cooldownDiv = document.getElementById('cooldownTimer');
-            
-            btn.disabled = true;
-            cooldownDiv.style.display = 'block';
-            
-            let remaining = seconds;
-            
-            updateTimerDisplay(remaining);
-            
-            cooldownInterval = setInterval(() => {
-                remaining--;
-                updateTimerDisplay(remaining);
-                
-                if (remaining <= 0) {
-                    clearInterval(cooldownInterval);
-                    isCooldown = false;
-                    btn.disabled = false;
-                    cooldownDiv.style.display = 'none';
-                    showToast('Cooldown selesai! Anda bisa mencoba lagi.', 'success');
-                }
-            }, 1000);
-        }
-
-        function updateTimerDisplay(seconds) {
-            const mins = Math.floor(seconds / 60);
-            const secs = seconds % 60;
-            document.getElementById('timerDisplay').textContent = 
-                `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-        }
-
-        function parseCooldownFromMessage(message) {
-            const patterns = [
-                { regex: /(\d+)\s*menit/i, multiplier: 60 },
-                { regex: /(\d+)\s*minute/i, multiplier: 60 },
-                { regex: /(\d+)\s*detik/i, multiplier: 1 },
-                { regex: /(\d+)\s*second/i, multiplier: 1 },
-                { regex: /(\d+)\s*jam/i, multiplier: 3600 },
-                { regex: /(\d+)\s*hour/i, multiplier: 3600 }
-            ];
-            
-            for (let pattern of patterns) {
-                const match = message.match(pattern.regex);
-                if (match) {
-                    return parseInt(match[1]) * pattern.multiplier;
-                }
-            }
-            
-            const shortMatch = message.match(/(\d+)([msh])/i);
-            if (shortMatch) {
-                const value = parseInt(shortMatch[1]);
-                const unit = shortMatch[2].toLowerCase();
-                if (unit === 'm') return value * 60;
-                if (unit === 'h') return value * 3600;
-                return value;
-            }
-            
-            return 300;
-        }
-
-        function isSuccessResponse(data) {
-            // Cek berbagai kemungkinan format success
-            if (!data) return false;
-            
-            // Cek field 'success'
-            if (data.success === true || data.success === "Success") return true;
-            
-            // Cek field 'status'
-            if (data.status === true || data.status === "success" || data.status === "ok") return true;
-            
-            // Cek field 'result.success'
-            if (data.result && (data.result.success === true || data.result.success === "Success")) return true;
-            
-            // Cek field 'data.status'
-            if (data.data && (data.data.status === true || data.data.status === "success")) return true;
-            
-            // Cek field 'data.result.success'
-            if (data.data && data.data.result && 
-                (data.data.result.success === true || data.data.result.success === "Success")) return true;
-            
-            // Cek field 'creator' (indikasi response sukses dari API Danzy)
-            if (data.creator || (data.data && data.data.creator)) return true;
-            
-            // Cek field 'message' mengandung kata sukses
-            const msg = (data.message || '').toLowerCase();
-            if (msg.includes('success') || msg.includes('sukses') || msg.includes('berhasil')) return true;
-            
-            return false;
-        }
-
-        function getErrorType(message) {
-            const msg = message.toLowerCase();
-            
-            if (msg.includes('cooldown') || msg.includes('tunggu') || msg.includes('wait') || 
-                msg.includes('limit') || msg.includes('terlalu sering') || msg.includes('many request')) {
-                return 'cooldown';
-            }
-            if (msg.includes('url') || msg.includes('link') || msg.includes('invalid') || 
-                msg.includes('tidak valid') || msg.includes('not found')) {
-                return 'invalid_url';
-            }
-            if (msg.includes('server') || msg.includes('maintenance') || msg.includes('overload') || 
-                msg.includes('busy') || msg.includes('503') || msg.includes('502')) {
-                return 'server';
-            }
-            if (msg.includes('private') || msg.includes('privat') || msg.includes('not available')) {
-                return 'private_video';
-            }
-            if (msg.includes('block') || msg.includes('banned') || msg.includes('restrict')) {
-                return 'blocked';
-            }
-            return 'unknown';
-        }
-
-        async function submitLike() {
-            if (isCooldown) {
-                showToast('Mohon tunggu cooldown selesai', 'warning');
-                return;
-            }
-
-            const urlInput = document.getElementById('tiktokUrl');
-            const btn = document.getElementById('submitBtn');
-            const resultCard = document.getElementById('resultCard');
-            const resultTitle = document.getElementById('resultTitle');
-            const resultMessage = document.getElementById('resultMessage');
-            const successDetails = document.getElementById('successDetails');
-            const successList = document.getElementById('successList');
-            const errorDetails = document.getElementById('errorDetails');
-            const errorList = document.getElementById('errorList');
-            const cooldownDiv = document.getElementById('cooldownTimer');
-            const debugInfo = document.getElementById('debugInfo');
-            const debugContent = document.getElementById('debugContent');
-            
-            const url = urlInput.value.trim();
-            
-            if (!url) {
-                showToast('Mohon masukkan URL TikTok terlebih dahulu!', 'error');
-                urlInput.focus();
-                return;
-            }
-
-            if (!url.includes('tiktok.com')) {
-                showToast('URL tidak valid. Pastikan URL dari TikTok!', 'error');
-                return;
-            }
-
-            // Reset tampilan
-            resultCard.classList.remove('show', 'success', 'error', 'warning');
-            successDetails.style.display = 'none';
-            errorDetails.style.display = 'none';
-            cooldownDiv.style.display = 'none';
-            debugInfo.style.display = 'none';
-            successList.innerHTML = '';
-            errorList.innerHTML = '';
-
-            // Loading state
-            btn.classList.add('loading');
-            btn.innerHTML = 'Memproses...';
-
-            const startTime = Date.now();
-
-            try {
-                const apiUrl = `https://api.danzy.web.id/api/tools/ttlike?url=${encodeURIComponent(url)}`;
-                
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 30000);
-                
-                const response = await fetch(apiUrl, {
-                    signal: controller.signal,
-                    headers: {
-                        'Accept': 'application/json',
-                    }
-                });
-                
-                clearTimeout(timeoutId);
-                
-                const responseTime = ((Date.now() - startTime) / 1000).toFixed(2);
-                
-                let data;
-                const responseText = await response.text();
-                
-                try {
-                    data = JSON.parse(responseText);
-                } catch (e) {
-                    data = { 
-                        success: false, 
-                        message: 'Invalid response from server',
-                        rawResponse: responseText.substring(0, 500)
-                    };
-                }
-
-                // Simpan untuk debug
-                lastResponseData = {
-                    status: response.status,
-                    statusText: response.statusText,
-                    responseTime: responseTime,
-                    data: data,
-                    rawResponse: responseText
-                };
-
-                // PERBAIKAN UTAMA: Cek sukses dengan fungsi yang lebih komprehensif
-                const isSuccess = isSuccessResponse(data);
-                
-                resultCard.classList.add('show');
-                
-                if (isSuccess) {
-                    // ==================== SUKSES ====================
-                    resultCard.classList.add('success');
-                    resultCard.classList.remove('error', 'warning');
-                    resultCard.querySelector('.result-icon').innerHTML = '<i class="fas fa-check-circle"></i>';
-                    resultTitle.textContent = 'Berhasil! 🎉';
-                    
-                    // Ambil pesan sukses
-                    let successMsg = data.message || 
-                                   (data.result && data.result.message) || 
-                                   (data.data && data.data.message) ||
-                                   'Like berhasil ditambahkan ke video TikTok Anda!';
-                    
-                    resultMessage.innerHTML = `
-                        <strong>${successMsg}</strong><br>
-                        <small style="color: var(--secondary);">Response time: ${responseTime}s</small>
-                    `;
-                    
-                    // Tampilkan detail sukses
-                    successDetails.style.display = 'block';
-                    successList.innerHTML = `
-                        <li>Creator: ${data.creator || data.data?.creator || 'Danzz'}</li>
-                        <li>Status: ${data.status || data.data?.status || 'Success'}</li>
-                        <li>Response Time: ${responseTime} detik</li>
-                        <li>Video URL: ${url.substring(0, 50)}...</li>
-                    `;
-                    
-                    showToast('Like berhasil ditambahkan!', 'success');
-                    urlInput.value = '';
-                    
-                } else {
-                    // ==================== ERROR ====================
-                    throw new Error(data.message || 'Terjadi kesalahan pada server');
-                }
-
-            } catch (error) {
-                const errorMsg = error.message || 'Terjadi kesalahan yang tidak diketahui';
-                const errorType = getErrorType(errorMsg);
-                
-                resultCard.classList.add('show', 'error');
-                resultCard.classList.remove('success', 'warning');
-                resultCard.querySelector('.result-icon').innerHTML = '<i class="fas fa-exclamation-circle"></i>';
-                
-                // Tampilkan debug info
-                if (lastResponseData) {
-                    debugInfo.style.display = 'block';
-                    debugContent.textContent = JSON.stringify(lastResponseData, null, 2);
-                }
-
-                switch(errorType) {
-                    case 'cooldown':
-                        const cooldownTime = parseCooldownFromMessage(errorMsg);
-                        resultTitle.textContent = 'Cooldown Aktif ⏱️';
-                        resultMessage.innerHTML = `
-                            <strong>Anda terlalu sering menggunakan layanan ini.</strong><br>
-                            <span style="color: var(--primary);">${errorMsg}</span>
-                        `;
-                        errorDetails.style.display = 'block';
-                        errorList.innerHTML = `
-                            <li>Cooldown diperlukan untuk mencegah spam dan overload server</li>
-                            <li>Setiap pengguna memiliki batas penggunaan untuk menjaga stabilitas</li>
-                            <li>Silakan tunggu waktu yang ditentukan sebelum mencoba lagi</li>
-                            <li>Jangan refresh halaman saat countdown berjalan</li>
-                        `;
-                        startCooldown(cooldownTime);
-                        showToast(`Cooldown: ${Math.floor(cooldownTime/60)} menit`, 'warning', 'Mohon Tunggu');
-                        break;
-                        
-                    case 'invalid_url':
-                        resultTitle.textContent = 'URL Tidak Valid ❌';
-                        resultMessage.innerHTML = `
-                            <strong>URL TikTok yang Anda masukkan tidak valid.</strong><br>
-                            <span style="color: var(--primary);">${errorMsg}</span>
-                        `;
-                        errorDetails.style.display = 'block';
-                        errorList.innerHTML = `
-                            <li>Pastikan URL dimulai dengan <code>https://tiktok.com/</code> atau <code>https://www.tiktok.com/</code></li>
-                            <li>Contoh URL yang benar: <code>https://www.tiktok.com/@username/video/1234567890</code></li>
-                            <li>Pastikan video tidak di-private atau dihapus</li>
-                            <li>Jangan gunakan URL dari aplikasi TikTok Lite atau versi modifikasi</li>
-                            <li>Pastikan tidak ada spasi di awal atau akhir URL</li>
-                        `;
-                        showToast('Periksa kembali URL TikTok Anda!', 'error', 'URL Error');
-                        break;
-                        
-                    case 'private_video':
-                        resultTitle.textContent = 'Video Private 🔒';
-                        resultMessage.innerHTML = `
-                            <strong>Video ini tidak dapat diakses.</strong><br>
-                            <span style="color: var(--primary);">${errorMsg}</span>
-                        `;
-                        errorDetails.style.display = 'block';
-                        errorList.innerHTML = `
-                            <li>Video mungkin diatur sebagai private oleh pemiliknya</li>
-                            <li>Video mungkin sudah dihapus atau ditangguhkan</li>
-                            <li>Pastikan Anda menggunakan URL video yang publik</li>
-                            <li>Coba buka URL di browser untuk memastikan video bisa diakses</li>
-                        `;
-                        showToast('Video tidak dapat diakses!', 'error', 'Private Video');
-                        break;
-                        
-                    case 'server':
-                        resultTitle.textContent = 'Server Error 🔧';
-                        resultMessage.innerHTML = `
-                            <strong>Server sedang mengalami gangguan teknis.</strong><br>
-                            <span style="color: var(--primary);">${errorMsg}</span>
-                        `;
-                        errorDetails.style.display = 'block';
-                        errorList.innerHTML = `
-                            <li>Server API sedang maintenance atau mengalami overload</li>
-                            <li>Traffic terlalu tinggi saat ini, silakan coba lagi dalam 5-10 menit</li>
-                            <li>Jika masalah berlanjut lebih dari 1 jam, hubungi developer Ridzz</li>
-                            <li>Anda bisa cek status API dengan klik indicator "API Online" di atas</li>
-                        `;
-                        showToast('Server sedang sibuk, coba lagi nanti!', 'error', 'Server Error');
-                        break;
-                        
-                    case 'blocked':
-                        resultTitle.textContent = 'Akses Diblokir 🚫';
-                        resultMessage.innerHTML = `
-                            <strong>Akses Anda dibatasi oleh sistem.</strong><br>
-                            <span style="color: var(--primary);">${errorMsg}</span>
-                        `;
-                        errorDetails.style.display = 'block';
-                        errorList.innerHTML = `
-                            <li>IP Anda mungkin terdeteksi melakukan aktivitas mencurigakan</li>
-                            <li>Terlalu banyak request dalam waktu singkat</li>
-                            <li>Gunakan VPN jika yakin ini kesalahan sistem</li>
-                            <li>Hubungi Ridzz untuk whitelist IP Anda</li>
-                        `;
-                        showToast('Akses diblokir!', 'error', 'Blocked');
-                        break;
-                        
-                    default:
-                        resultTitle.textContent = 'Error Tidak Dikenal ⚠️';
-                        resultMessage.innerHTML = `
-                            <strong>Terjadi kesalahan yang tidak terduga.</strong><br>
-                            <span style="color: var(--primary);">${errorMsg}</span>
-                        `;
-                        errorDetails.style.display = 'block';
-                        errorList.innerHTML = `
-                            <li>Pastikan koneksi internet Anda stabil</li>
-                            <li>Coba refresh halaman ini (F5)</li>
-                            <li>Clear cache browser dan coba lagi</li>
-                            <li>Jika error berlanjut, screenshot pesan error dan laporkan ke Ridzz</li>
-                            <li>Detail teknis tersedia di bagian "Debug Information" di bawah</li>
-                        `;
-                        showToast('Error: ' + errorMsg.substring(0, 50), 'error', 'Error');
-                }
-            } finally {
-                btn.classList.remove('loading');
-                btn.innerHTML = '<i class="fas fa-heart"></i> Tambah Like Sekarang';
-            }
-        }
-
-        function showToast(message, type = 'success', title = '') {
-            const toast = document.getElementById('toast');
-            const toastTitle = document.getElementById('toastTitle');
-            const toastMessage = document.getElementById('toastMessage');
-            const toastIcon = toast.querySelector('.toast-icon');
-            
-            toastMessage.textContent = message;
-            toast.className = `toast ${type} show`;
-            
-            switch(type) {
-                case 'success':
-                    toastIcon.className = 'fas fa-check-circle toast-icon';
-                    toastTitle.textContent = title || 'Berhasil!';
-                    break;
-                case 'error':
-                    toastIcon.className = 'fas fa-times-circle toast-icon';
-                    toastTitle.textContent = title || 'Error!';
-                    break;
-                case 'warning':
-                    toastIcon.className = 'fas fa-exclamation-triangle toast-icon';
-                    toastTitle.textContent = title || 'Perhatian!';
-                    break;
-                default:
-                    toastIcon.className = 'fas fa-info-circle toast-icon';
-                    toastTitle.textContent = title || 'Info';
-            }
-            
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 5000);
-        }
-
-        // Enter key support
-        document.getElementById('tiktokUrl').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                submitLike();
+                apiInfo.className = 'api-info offline';
+                apiStatusText.textContent = 'API Offline';
             }
         });
-
-        // Cek status API setiap 30 detik
-        setInterval(checkApiStatus, 30000);
     </script>
 </body>
 </html>
