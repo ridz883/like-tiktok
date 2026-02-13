@@ -334,6 +334,11 @@
             display: block;
         }
 
+        .result-card.success {
+            background: rgba(0, 242, 234, 0.08);
+            border-color: rgba(0, 242, 234, 0.4);
+        }
+
         .result-card.error {
             background: rgba(255, 0, 80, 0.05);
             border-color: rgba(255, 0, 80, 0.3);
@@ -372,7 +377,7 @@
             font-size: 1.5rem;
         }
 
-        .result-card:not(.error):not(.warning) .result-icon {
+        .result-card.success .result-icon {
             background: rgba(0, 242, 234, 0.2);
             color: var(--secondary);
         }
@@ -397,6 +402,40 @@
             line-height: 1.6;
             font-size: 1rem;
             margin-bottom: 15px;
+        }
+
+        .success-details {
+            background: rgba(0, 242, 234, 0.1);
+            border-left: 4px solid var(--secondary);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .success-details h4 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .success-details ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .success-details li {
+            padding: 5px 0;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .success-details li::before {
+            content: '✓';
+            color: var(--secondary);
+            font-weight: bold;
         }
 
         .error-details {
@@ -813,6 +852,10 @@
                 <div class="result-message" id="resultMessage">
                     Like berhasil ditambahkan ke video Anda.
                 </div>
+                <div id="successDetails" class="success-details" style="display: none;">
+                    <h4><i class="fas fa-check-double"></i> Detail Sukses:</h4>
+                    <ul id="successList"></ul>
+                </div>
                 <div id="errorDetails" class="error-details" style="display: none;">
                     <h4><i class="fas fa-exclamation-triangle"></i> Detail Error:</h4>
                     <ul id="errorList"></ul>
@@ -891,7 +934,7 @@
     <script>
         let cooldownInterval = null;
         let isCooldown = false;
-        let lastErrorData = null;
+        let lastResponseData = null;
 
         // Animate stats on load
         window.addEventListener('load', () => {
@@ -985,7 +1028,6 @@
         }
 
         function parseCooldownFromMessage(message) {
-            // Coba ekstrak waktu dari pesan error
             const patterns = [
                 { regex: /(\d+)\s*menit/i, multiplier: 60 },
                 { regex: /(\d+)\s*minute/i, multiplier: 60 },
@@ -1002,7 +1044,6 @@
                 }
             }
             
-            // Cek format "5m", "30s", "1h"
             const shortMatch = message.match(/(\d+)([msh])/i);
             if (shortMatch) {
                 const value = parseInt(shortMatch[1]);
@@ -1012,7 +1053,37 @@
                 return value;
             }
             
-            return 300; // Default 5 menit
+            return 300;
+        }
+
+        function isSuccessResponse(data) {
+            // Cek berbagai kemungkinan format success
+            if (!data) return false;
+            
+            // Cek field 'success'
+            if (data.success === true || data.success === "Success") return true;
+            
+            // Cek field 'status'
+            if (data.status === true || data.status === "success" || data.status === "ok") return true;
+            
+            // Cek field 'result.success'
+            if (data.result && (data.result.success === true || data.result.success === "Success")) return true;
+            
+            // Cek field 'data.status'
+            if (data.data && (data.data.status === true || data.data.status === "success")) return true;
+            
+            // Cek field 'data.result.success'
+            if (data.data && data.data.result && 
+                (data.data.result.success === true || data.data.result.success === "Success")) return true;
+            
+            // Cek field 'creator' (indikasi response sukses dari API Danzy)
+            if (data.creator || (data.data && data.data.creator)) return true;
+            
+            // Cek field 'message' mengandung kata sukses
+            const msg = (data.message || '').toLowerCase();
+            if (msg.includes('success') || msg.includes('sukses') || msg.includes('berhasil')) return true;
+            
+            return false;
         }
 
         function getErrorType(message) {
@@ -1050,6 +1121,8 @@
             const resultCard = document.getElementById('resultCard');
             const resultTitle = document.getElementById('resultTitle');
             const resultMessage = document.getElementById('resultMessage');
+            const successDetails = document.getElementById('successDetails');
+            const successList = document.getElementById('successList');
             const errorDetails = document.getElementById('errorDetails');
             const errorList = document.getElementById('errorList');
             const cooldownDiv = document.getElementById('cooldownTimer');
@@ -1070,10 +1143,12 @@
             }
 
             // Reset tampilan
-            resultCard.classList.remove('show', 'error', 'warning');
+            resultCard.classList.remove('show', 'success', 'error', 'warning');
+            successDetails.style.display = 'none';
             errorDetails.style.display = 'none';
             cooldownDiv.style.display = 'none';
             debugInfo.style.display = 'none';
+            successList.innerHTML = '';
             errorList.innerHTML = '';
 
             // Loading state
@@ -1086,7 +1161,7 @@
                 const apiUrl = `https://api.danzy.web.id/api/tools/ttlike?url=${encodeURIComponent(url)}`;
                 
                 const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 detik timeout
+                const timeoutId = setTimeout(() => controller.abort(), 30000);
                 
                 const response = await fetch(apiUrl, {
                     signal: controller.signal,
@@ -1105,7 +1180,6 @@
                 try {
                     data = JSON.parse(responseText);
                 } catch (e) {
-                    // Bukan JSON, tampilkan sebagai text
                     data = { 
                         success: false, 
                         message: 'Invalid response from server',
@@ -1114,7 +1188,7 @@
                 }
 
                 // Simpan untuk debug
-                lastErrorData = {
+                lastResponseData = {
                     status: response.status,
                     statusText: response.statusText,
                     responseTime: responseTime,
@@ -1122,23 +1196,44 @@
                     rawResponse: responseText
                 };
 
+                // PERBAIKAN UTAMA: Cek sukses dengan fungsi yang lebih komprehensif
+                const isSuccess = isSuccessResponse(data);
+                
                 resultCard.classList.add('show');
                 
-                if (response.ok && (data.success || data.status === 'success')) {
-                    // Sukses
+                if (isSuccess) {
+                    // ==================== SUKSES ====================
+                    resultCard.classList.add('success');
                     resultCard.classList.remove('error', 'warning');
                     resultCard.querySelector('.result-icon').innerHTML = '<i class="fas fa-check-circle"></i>';
                     resultTitle.textContent = 'Berhasil! 🎉';
+                    
+                    // Ambil pesan sukses
+                    let successMsg = data.message || 
+                                   (data.result && data.result.message) || 
+                                   (data.data && data.data.message) ||
+                                   'Like berhasil ditambahkan ke video TikTok Anda!';
+                    
                     resultMessage.innerHTML = `
-                        <strong>${data.message || 'Like berhasil ditambahkan!'}</strong><br>
+                        <strong>${successMsg}</strong><br>
                         <small style="color: var(--secondary);">Response time: ${responseTime}s</small>
                     `;
+                    
+                    // Tampilkan detail sukses
+                    successDetails.style.display = 'block';
+                    successList.innerHTML = `
+                        <li>Creator: ${data.creator || data.data?.creator || 'Danzz'}</li>
+                        <li>Status: ${data.status || data.data?.status || 'Success'}</li>
+                        <li>Response Time: ${responseTime} detik</li>
+                        <li>Video URL: ${url.substring(0, 50)}...</li>
+                    `;
+                    
                     showToast('Like berhasil ditambahkan!', 'success');
                     urlInput.value = '';
                     
                 } else {
-                    // Error dari API
-                    throw new Error(data.message || `HTTP Error ${response.status}: ${response.statusText}`);
+                    // ==================== ERROR ====================
+                    throw new Error(data.message || 'Terjadi kesalahan pada server');
                 }
 
             } catch (error) {
@@ -1146,12 +1241,13 @@
                 const errorType = getErrorType(errorMsg);
                 
                 resultCard.classList.add('show', 'error');
+                resultCard.classList.remove('success', 'warning');
                 resultCard.querySelector('.result-icon').innerHTML = '<i class="fas fa-exclamation-circle"></i>';
                 
-                // Tampilkan debug info untuk troubleshooting
-                if (lastErrorData) {
+                // Tampilkan debug info
+                if (lastResponseData) {
                     debugInfo.style.display = 'block';
-                    debugContent.textContent = JSON.stringify(lastErrorData, null, 2);
+                    debugContent.textContent = JSON.stringify(lastResponseData, null, 2);
                 }
 
                 switch(errorType) {
